@@ -47,19 +47,60 @@
   /* ---------- Navegação ---------- */
   const nav = $("#nav");
   const toggle = $("#navToggle");
+  const navLinks = $("#navLinks");
+  let menuScrollY = 0;
+
+  function openMenu() {
+    menuScrollY = window.scrollY;
+    nav.classList.add("open");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Fechar menu");
+    document.body.classList.add("menu-open");
+    document.documentElement.classList.add("menu-open");
+    document.body.style.top = `-${menuScrollY}px`;
+    navLinks.querySelector("a")?.focus({ preventScroll: true });
+  }
+
+  function closeMenu({ restoreFocus = false, restoreScroll = true } = {}) {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Abrir menu");
+    document.body.classList.remove("menu-open");
+    document.documentElement.classList.remove("menu-open");
+    document.body.style.top = "";
+    if (restoreScroll) window.scrollTo(0, menuScrollY);
+    if (restoreFocus) toggle.focus({ preventScroll: true });
+  }
+
   toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", open);
-    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-    document.body.style.overflow = open ? "hidden" : "";
+    if (nav.classList.contains("open")) closeMenu({ restoreFocus: true });
+    else openMenu();
   });
+
   $$("#navLinks a").forEach((a) =>
-    a.addEventListener("click", () => {
-      nav.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-      document.body.style.overflow = "";
-    })
+    a.addEventListener("click", () => closeMenu({ restoreScroll: false }))
   );
+  $(".nav__logo")?.addEventListener("click", () => {
+    if (nav.classList.contains("open")) closeMenu({ restoreScroll: false });
+  });
+  // clique no fundo do menu (fora dos links) fecha
+  navLinks?.addEventListener("click", (e) => {
+    if (e.target === navLinks && nav.classList.contains("open")) closeMenu();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) {
+      closeMenu({ restoreFocus: true });
+    }
+  });
+
+  // fecha o menu ao voltar para desktop
+  const desktopMq = window.matchMedia("(min-width: 901px)");
+  const onDesktop = (e) => { if (e.matches && nav.classList.contains("open")) closeMenu(); };
+  desktopMq.addEventListener?.("change", onDesktop);
+  window.addEventListener("resize", () => {
+    if (desktopMq.matches && nav.classList.contains("open")) closeMenu();
+  });
 
   // link ativo conforme a seção visível
   const navMap = new Map($$("#navLinks a[href^='#']").map((a) => [a.getAttribute("href").slice(1), a]));
@@ -233,7 +274,8 @@
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(clamp((w * h) / 16000, 30, 90));
+      const isSmall = w < 640;
+      const count = Math.round(clamp((w * h) / (isSmall ? 28000 : 16000), isSmall ? 16 : 30, isSmall ? 40 : 90));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -252,8 +294,10 @@
     hero.addEventListener("pointerleave", () => { pointer.x = pointer.y = -9999; });
 
     const LINK = 130;
+    const linkDist = () => (w < 640 ? 90 : LINK);
     function draw() {
       ctx.clearRect(0, 0, w, h);
+      const LD = linkDist();
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         // repulsão suave do cursor
@@ -272,15 +316,15 @@
           const q = particles[j];
           const dx = p.x - q.x, dy = p.y - q.y;
           const d2 = dx * dx + dy * dy;
-          if (d2 < LINK * LINK) {
-            const a = (1 - Math.sqrt(d2) / LINK) * 0.22;
+          if (d2 < LD * LD) {
+            const a = (1 - Math.sqrt(d2) / LD) * 0.22;
             ctx.strokeStyle = `rgba(110, 140, 255, ${a})`;
             ctx.lineWidth = 0.7;
             ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
           }
         }
-        // linhas até o cursor
-        if (dm < 190) {
+        // linhas até o cursor (só em ponteiro fino)
+        if (finePointer && dm < 190) {
           ctx.strokeStyle = `rgba(140, 110, 255, ${(1 - dm / 190) * 0.45})`;
           ctx.lineWidth = 0.8;
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
