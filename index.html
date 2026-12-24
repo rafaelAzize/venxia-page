@@ -17,22 +17,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@400;500;600&family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@500&amp;family=Sora:wght@500..700&amp;family=Inter:wght@400..700&amp;display=swap" onload="this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@500&amp;family=Sora:wght@500..700&amp;family=Inter:wght@400..700&amp;display=swap" /></noscript>
   <link rel="stylesheet" href="css/style.css" />
+  <script src="js/main.js" defer></script>
 </head>
 <body>
 
-  <!-- ===== Preloader ===== -->
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader__beam preloader__beam--a"></div>
-    <div class="preloader__beam preloader__beam--b"></div>
-    <div class="wordmark wordmark--xl preloader__logo">
-      <span>V</span><span>E</span><span>N</span><span class="x">X</span><span>I</span><span>A</span>
-    </div>
-    <div class="preloader__bar"><i></i></div>
-  </div>
-
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- ===== Header ===== -->
@@ -48,7 +39,7 @@
         <a href="#contato" class="nav__cta-mobile">Fale com a gente</a>
       </nav>
 
-      <a href="#contato" class="btn btn--primary btn--sm nav__cta magnetic">
+      <a href="#contato" class="btn btn--primary btn--sm nav__cta">
         <span>Fale com a gente</span>
       </a>
 
@@ -62,36 +53,35 @@
 
     <!-- ===== Hero ===== -->
     <section class="hero">
-      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
       <div class="hero__grid" aria-hidden="true"></div>
       <div class="beam beam--tl" aria-hidden="true"><i></i></div>
       <div class="beam beam--br" aria-hidden="true"><i></i></div>
 
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow reveal-load" style="--d:.1s">
+          <p class="eyebrow">
             <span class="dot"></span> Desenvolvimento de soluções digitais
           </p>
 
           <h1 class="hero__title">
-            <span class="line"><span class="reveal-up" style="--d:.2s">Tecnologia que</span></span>
-            <span class="line"><span class="reveal-up" style="--d:.32s"><em class="grad">simplifica</em> o seu</span></span>
-            <span class="line"><span class="reveal-up" style="--d:.44s">dia a dia<span class="accent">.</span></span></span>
+            <span class="line">Tecnologia que</span>
+            <span class="line"><em class="grad">simplifica</em> o seu</span>
+            <span class="line">dia a dia<span class="accent">.</span></span>
           </h1>
 
-          <p class="hero__lead reveal-load" style="--d:.65s">
+          <p class="hero__lead">
             Criamos <strong>apps, sites e sistemas sob medida</strong> que tiram o peso das tarefas
             repetitivas e colocam tudo à vista — para você decidir com clareza e trabalhar com leveza.
           </p>
 
-          <div class="hero__actions reveal-load" style="--d:.8s">
-            <a href="#contato" class="btn btn--primary magnetic"><span>Começar um projeto</span>
+          <div class="hero__actions">
+            <a href="#contato" class="btn btn--primary"><span>Começar um projeto</span>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a href="#solucoes" class="btn btn--ghost magnetic"><span>Ver soluções</span></a>
+            <a href="#solucoes" class="btn btn--ghost"><span>Ver soluções</span></a>
           </div>
 
-          <ul class="hero__chips reveal-load" style="--d:.95s">
+          <ul class="hero__chips">
             <li>Apps mobile</li>
             <li>Sites</li>
             <li>Sistemas web</li>
@@ -100,8 +90,8 @@
         </div>
 
         <!-- Mockup flutuante -->
-        <div class="hero__visual reveal-load" style="--d:.5s" id="heroVisual">
-          <div class="mock" data-depth="1">
+        <div class="hero__visual">
+          <div class="mock">
             <div class="mock__bar">
               <span></span><span></span><span></span>
               <div class="mock__url">app.suaempresa.com.br</div>
@@ -119,9 +109,9 @@
                   <span class="pill pill--live"><i></i> ao vivo</span>
                 </div>
                 <div class="mock__kpis">
-                  <div><small>Pedidos</small><b data-count="248">0</b></div>
-                  <div><small>Concluídos</small><b data-count="231">0</b></div>
-                  <div><small>No prazo</small><b><span data-count="98">0</span>%</b></div>
+                  <div><small>Pedidos</small><b>248</b></div>
+                  <div><small>Concluídos</small><b>231</b></div>
+                  <div><small>No prazo</small><b><span>98</span>%</b></div>
                 </div>
                 <div class="mock__chart">
                   <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
@@ -148,14 +138,14 @@
             </div>
           </div>
 
-          <div class="float float--a" data-depth="2.2">
+          <div class="float float--a">
             <div class="float__icon">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div><small>Tarefa automatizada</small><b>−6h por semana</b></div>
           </div>
 
-          <div class="float float--b" data-depth="3">
+          <div class="float float--b">
             <div class="phone">
               <div class="phone__notch"></div>
               <small>Seu pedido</small>
@@ -190,24 +180,24 @@
     <section class="section about" id="sobre">
       <div class="container">
         <p class="eyebrow reveal"><span class="dot"></span> Quem somos</p>
-        <p class="manifesto" id="manifesto">
-          A Venxia nasceu para resolver o que trava o seu dia. Desenvolvemos soluções digitais que
+        <p class="manifesto">
+          A Venxia nasceu para <span class="grad">resolver</span> o que <span class="grad">trava</span> o seu dia. Desenvolvemos soluções digitais que
           eliminam o retrabalho, organizam a rotina e deixam cada informação visível para quem precisa.
-          Tecnologia boa é aquela que você quase não percebe — ela simplesmente funciona.
+          Tecnologia boa é aquela que você quase não percebe — ela <span class="grad">simplesmente</span> <span class="grad">funciona.</span>
         </p>
 
         <div class="about__grid">
-          <article class="pillar reveal" style="--d:0s">
+          <article class="pillar reveal">
             <span class="pillar__num">01</span>
             <h3>Simplicidade</h3>
             <p>Interfaces claras e fluxos diretos. Se precisa de manual, ainda não está pronto.</p>
           </article>
-          <article class="pillar reveal" style="--d:.1s">
+          <article class="pillar reveal">
             <span class="pillar__num">02</span>
             <h3>Transparência</h3>
             <p>Dados à vista, processos rastreáveis e comunicação aberta do início ao fim do projeto.</p>
           </article>
-          <article class="pillar reveal" style="--d:.2s">
+          <article class="pillar reveal">
             <span class="pillar__num">03</span>
             <h3>Parceria</h3>
             <p>Entendemos o seu negócio antes de escrever código. Construímos junto, não só para você.</p>
@@ -221,15 +211,15 @@
       <div class="container">
         <div class="section__head">
           <p class="eyebrow reveal"><span class="dot"></span> Soluções</p>
-          <h2 class="reveal" style="--d:.05s">Do primeiro rascunho ao <span class="grad">produto no ar</span>.</h2>
-          <p class="section__lead reveal" style="--d:.1s">
+          <h2 class="reveal">Do primeiro rascunho ao <span class="grad">produto no ar</span>.</h2>
+          <p class="section__lead reveal">
             Cada solução é desenhada a partir da sua rotina real — para economizar tempo,
             reduzir erros e dar visibilidade ao que importa.
           </p>
         </div>
 
         <div class="cards">
-          <article class="card reveal" style="--d:0s">
+          <article class="card reveal">
             <div class="card__icon">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
             </div>
@@ -238,7 +228,7 @@
             <ul><li>Android & iOS</li><li>Notificações</li><li>Offline</li></ul>
           </article>
 
-          <article class="card reveal" style="--d:.08s">
+          <article class="card reveal">
             <div class="card__icon">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="15" rx="2.5"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/></svg>
             </div>
@@ -247,7 +237,7 @@
             <ul><li>SEO</li><li>Responsivo</li><li>Alta performance</li></ul>
           </article>
 
-          <article class="card reveal" style="--d:.16s">
+          <article class="card reveal">
             <div class="card__icon">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/><circle cx="18" cy="17.5" r="2.5"/></svg>
             </div>
@@ -256,7 +246,7 @@
             <ul><li>Gestão</li><li>Permissões</li><li>Escalável</li></ul>
           </article>
 
-          <article class="card reveal" style="--d:0s">
+          <article class="card reveal">
             <div class="card__icon">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
             </div>
@@ -265,7 +255,7 @@
             <ul><li>Tempo real</li><li>Relatórios</li><li>Alertas</li></ul>
           </article>
 
-          <article class="card reveal" style="--d:.08s">
+          <article class="card reveal">
             <div class="card__icon">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12l1-8Z"/></svg>
             </div>
@@ -274,7 +264,7 @@
             <ul><li>Fluxos</li><li>Agendamentos</li><li>Menos erros</li></ul>
           </article>
 
-          <article class="card reveal" style="--d:.16s">
+          <article class="card reveal">
             <div class="card__icon">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
             </div>
@@ -291,20 +281,20 @@
       <div class="container transp__inner">
         <div class="transp__copy">
           <p class="eyebrow reveal"><span class="dot"></span> Transparência de verdade</p>
-          <h2 class="reveal" style="--d:.05s">Você acompanha <span class="grad">cada passo</span> do seu projeto.</h2>
-          <p class="section__lead reveal" style="--d:.1s">
+          <h2 class="reveal">Você acompanha <span class="grad">cada passo</span> do seu projeto.</h2>
+          <p class="section__lead reveal">
             Nada de caixa-preta. Você tem acesso ao andamento, às entregas e às decisões em tempo real —
             do mesmo jeito que as soluções que criamos dão visibilidade ao seu negócio.
           </p>
           <ul class="checklist">
-            <li class="reveal" style="--d:.15s"><i></i>Atualizações frequentes com demonstrações do que foi feito</li>
-            <li class="reveal" style="--d:.22s"><i></i>Cronograma e prioridades visíveis a qualquer momento</li>
-            <li class="reveal" style="--d:.29s"><i></i>Código e dados são seus — sempre</li>
-            <li class="reveal" style="--d:.36s"><i></i>Suporte e evolução contínua depois do lançamento</li>
+            <li class="reveal"><i></i>Atualizações frequentes com demonstrações do que foi feito</li>
+            <li class="reveal"><i></i>Cronograma e prioridades visíveis a qualquer momento</li>
+            <li class="reveal"><i></i>Código e dados são seus — sempre</li>
+            <li class="reveal"><i></i>Suporte e evolução contínua depois do lançamento</li>
           </ul>
         </div>
 
-        <div class="tracker reveal" style="--d:.1s" id="tracker">
+        <div class="tracker reveal" id="tracker">
           <div class="tracker__head">
             <div>
               <small>Projeto</small>
@@ -323,7 +313,7 @@
               <circle cx="60" cy="60" r="50" class="ring-bg"/>
               <circle cx="60" cy="60" r="50" class="ring-fg" stroke="url(#ring)"/>
             </svg>
-            <div class="tracker__pct"><div><b data-count="72">0</b><span>%</span></div><small>concluído</small></div>
+            <div class="tracker__pct"><div><b>72</b><span>%</span></div><small>concluído</small></div>
           </div>
 
           <div class="tracker__list">
@@ -346,7 +336,7 @@
       <div class="container">
         <div class="section__head section__head--center">
           <p class="eyebrow reveal"><span class="dot"></span> Como trabalhamos</p>
-          <h2 class="reveal" style="--d:.05s">Um processo claro, <span class="grad">sem surpresas</span>.</h2>
+          <h2 class="reveal">Um processo claro, <span class="grad">sem surpresas</span>.</h2>
         </div>
 
         <div class="timeline" id="timeline">
@@ -387,7 +377,7 @@
     <!-- ===== Banner da marca ===== -->
     <section class="section brand">
       <div class="container">
-        <div class="brand__frame reveal" id="brandFrame">
+        <div class="brand__frame reveal">
           <img src="venixafoto.jpeg" alt="Logotipo Venxia" loading="lazy" decoding="async" width="1280" height="480" />
           <div class="brand__shine" aria-hidden="true"></div>
         </div>
@@ -398,13 +388,12 @@
     <section class="section cta" id="contato">
       <div class="container">
         <div class="cta__box reveal">
-          <div class="cta__glow" aria-hidden="true"></div>
           <p class="eyebrow"><span class="dot"></span> Vamos conversar</p>
           <h2>Tem uma ideia ou um processo <br class="hide-sm" />que te dá dor de cabeça?</h2>
           <p class="section__lead">Conte pra gente. Em uma conversa rápida, mostramos como a tecnologia pode simplificar isso.</p>
           <div class="cta__actions">
-            <a href="mailto:contato@venxia.com.br" class="btn btn--primary btn--lg magnetic"><span>contato@venxia.com.br</span></a>
-            <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn btn--ghost btn--lg magnetic">
+            <a href="mailto:contato@venxia.com.br" class="btn btn--primary btn--lg"><span>contato@venxia.com.br</span></a>
+            <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn btn--ghost btn--lg">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
               <span>WhatsApp</span>
             </a>
@@ -435,6 +424,5 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
 </body>
 </html>
