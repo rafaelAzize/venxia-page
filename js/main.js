@@ -9,6 +9,9 @@
   const nav = $("#nav");
   const toggle = $("#navToggle");
   const navLinks = $("#navLinks");
+  const navLogo = $(".nav__logo");
+  const menuBackground = [$("#topo"), $(".footer")];
+  const desktopMq = window.matchMedia("(min-width: 901px)");
   let menuScrollY = 0;
 
   function openMenu() {
@@ -19,67 +22,84 @@
     document.body.classList.add("menu-open");
     document.documentElement.classList.add("menu-open");
     document.body.style.top = `-${menuScrollY}px`;
+    menuBackground.forEach((element) => { element.inert = true; });
+    navLinks.inert = false;
     navLinks.querySelector("a")?.focus({ preventScroll: true });
   }
 
-  function closeMenu({ restoreFocus = false } = {}) {
+  function closeMenu(focusTarget) {
     nav.classList.remove("open");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Abrir menu");
     document.body.classList.remove("menu-open");
     document.documentElement.classList.remove("menu-open");
     document.body.style.top = "";
+    menuBackground.forEach((element) => { element.inert = false; });
+    navLinks.inert = !desktopMq.matches;
     window.scrollTo({ top: menuScrollY, behavior: "instant" });
     scheduleScrollUpdate();
-    if (restoreFocus) toggle.focus({ preventScroll: true });
+    focusTarget?.focus({ preventScroll: true });
   }
 
   toggle.addEventListener("click", () => {
-    if (nav.classList.contains("open")) closeMenu({ restoreFocus: true });
+    if (nav.classList.contains("open")) closeMenu(toggle);
     else openMenu();
   });
 
-  $$("#navLinks a").forEach((a) =>
-    a.addEventListener("click", () => {
-      if (nav.classList.contains("open")) closeMenu();
+  $$("#navLinks a").forEach((link) =>
+    link.addEventListener("click", () => {
+      if (nav.classList.contains("open")) closeMenu(document.getElementById(link.hash.slice(1)));
     })
   );
-  $(".nav__logo")?.addEventListener("click", () => {
-    if (nav.classList.contains("open")) closeMenu();
+  navLogo.addEventListener("click", () => {
+    if (nav.classList.contains("open")) closeMenu($("#topo"));
   });
-  // clique no fundo do menu (fora dos links) fecha
-  navLinks?.addEventListener("click", (e) => {
-    if (e.target === navLinks && nav.classList.contains("open")) closeMenu();
+  navLinks.addEventListener("click", (e) => {
+    if (e.target === navLinks && nav.classList.contains("open")) closeMenu(toggle);
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && nav.classList.contains("open")) {
-      closeMenu({ restoreFocus: true });
+      closeMenu(toggle);
     }
   });
 
-  // fecha o menu ao voltar para desktop
-  const desktopMq = window.matchMedia("(min-width: 901px)");
-  const onDesktop = (e) => { if (e.matches && nav.classList.contains("open")) closeMenu(); };
-  desktopMq.addEventListener?.("change", onDesktop);
-  window.addEventListener("resize", () => {
+  function syncMenuLayout() {
     if (desktopMq.matches && nav.classList.contains("open")) closeMenu();
-  });
+    navLinks.inert = !desktopMq.matches && !nav.classList.contains("open");
+  }
+  desktopMq.addEventListener?.("change", syncMenuLayout);
+  window.addEventListener("resize", syncMenuLayout);
+  syncMenuLayout();
+  nav.classList.add("nav--interactive");
 
   /* Links ativos e efeitos */
   if ("IntersectionObserver" in window) {
     const links = [...$$('#navLinks a[href^="#"]')];
     const navMap = new Map(links.map((link) => [link.hash.slice(1), link]));
     let activeLink;
-    const sectionObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        activeLink?.classList.remove("active");
-        activeLink = navMap.get(entry.target.id);
-        activeLink.classList.add("active");
-      }
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    navMap.forEach((_, id) => sectionObserver.observe(document.getElementById(id)));
+    let sectionObserver;
+    let observedHeight;
+
+    function observeSections() {
+      const height = window.innerHeight;
+      if (height === observedHeight) return;
+      observedHeight = height;
+      sectionObserver?.disconnect();
+      const marker = Math.floor(height * 0.4);
+      sectionObserver = new IntersectionObserver((entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        const previous = entries.find((entry) => navMap.get(entry.target.id) === activeLink);
+        if (!visible && !previous) return;
+        activeLink?.removeAttribute("aria-current");
+        activeLink = visible ? navMap.get(visible.target.id) : undefined;
+        activeLink?.setAttribute("aria-current", "location");
+      }, { rootMargin: `-${marker}px 0px -${Math.max(height - marker - 1, 0)}px 0px` });
+      navMap.forEach((_, id) => sectionObserver.observe(document.getElementById(id)));
+    }
+
+    observeSections();
+    window.addEventListener("resize", observeSections);
 
     const marquee = $("#marquee");
     const effectsObserver = new IntersectionObserver((entries) => {
