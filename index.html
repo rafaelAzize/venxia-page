@@ -5,9 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Venxia — Tecnologia que transforma operações</title>
   <meta name="description" content="Criamos produtos e soluções digitais para empresas e cidades." />
+  <link rel="canonical" href="https://venxia-page.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Venxia" />
+  <meta property="og:url" content="https://venxia-page.vercel.app/" />
   <meta property="og:title" content="Venxia — Tecnologia que transforma operações" />
   <meta property="og:description" content="Criamos produtos e soluções digitais para empresas e cidades." />
-  <meta property="og:image" content="venixafoto.jpeg" />
+  <meta property="og:image" content="https://venxia-page.vercel.app/img/compartilhar-venxia.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Venxia — Tecnologia que transforma operações" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#060712" />
   <meta name="color-scheme" content="dark" />
   <meta name="format-detection" content="telephone=no" />
@@ -37,8 +46,6 @@
     <symbol id="pencil" viewBox="0 0 24 24"><path d="m3 21 1.500-6L17 2.500 21.500 7 9 19.500ZM14 5.500l4.500 4.500M4.500 15 9 19.500"/></symbol>
     <symbol id="rocket" viewBox="0 0 24 24"><path d="M8.500 13C10 7 14 2.500 21.500 2.500 21.500 10 17 14 11 15.500ZM9 11H5l-2.500 4 5-.5M13 15v4l-4 2.500.5-5M6 17c-2 .5-3 2-3 4 2 0 3.500-1 4-3"/><circle cx="15.500" cy="8.500" r="1.800"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.500" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
-    <symbol id="truck" viewBox="0 0 44 30"><path d="M1 3h25v21H15a5 5 0 0 0-10 0H1ZM28 8h8l7 8v8h-3a5 5 0 0 0-10 0h-2ZM31 11v5h8l-4-5Z" fill="currentColor" stroke="none" fill-rule="evenodd"/><circle cx="10" cy="25" r="3.500" fill="currentColor" stroke="none"/><circle cx="35" cy="25" r="3.500" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="city" viewBox="0 0 36 36"><path d="M2 34V18h8v16M13 34V5l5-3 5 3v29M26 34V15h8v19M1 34h34M6 23v2M6 28v2M18 10v3M18 17v3M18 24v3M30 20v2M30 26v2" stroke="#8a72ff" stroke-width="2.600"/></symbol>
   </svg>
 
   <a class="skip" href="#inicio">Ir para o conteúdo</a>
@@ -49,10 +56,6 @@
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
       <nav class="menu" id="menu" aria-label="Principal">
         <details class="drop">
-          <summary>Produtos <svg aria-hidden="true"><use href="#chevron"/></svg></summary>
-          <div><a href="#cidade-online">Cidade Online</a></div>
-        </details>
-        <details class="drop">
           <summary>Soluções <svg aria-hidden="true"><use href="#chevron"/></svg></summary>
           <div>
             <a href="#sistemas">Sistemas sob medida</a>
@@ -62,7 +65,8 @@
             <a href="#dashboards">Dashboards</a>
           </div>
         </details>
-        <a href="#sobre">Sobre</a>
+        <a href="#empresa">Empresa</a>
+        <a href="#processo">Como trabalhamos</a>
         <a href="#contato">Contato</a>
         <a class="btn btn--sm" href="#contato">Vamos conversar</a>
       </nav>
@@ -71,11 +75,9 @@
 
   <main id="inicio" tabindex="-1">
     <section class="hero">
-      <div class="hero__planes" aria-hidden="true"></div>
-      <img class="hero__art" src="img/cidade.webp" width="1156" height="636" alt="Maquete digital de uma cidade à noite, com pontos conectados por linhas de luz" />
       <div class="wrap">
         <h1>Tecnologia que <br />transforma operações.</h1>
-        <p>Criamos produtos e soluções digitais para empresas e cidades.</p>
+        <p>Projetamos, desenvolvemos e mantemos sistemas, aplicativos e integrações para empresas e cidades.</p>
         <div class="actions">
           <a class="btn" href="#solucoes">Conheça nossas soluções <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="btn btn--line" href="#contato">Fale com a equipe</a>
@@ -83,75 +85,67 @@
       </div>
     </section>
 
-    <section class="wrap product" id="cidade-online" aria-labelledby="produto-t">
-      <div class="product__copy">
-        <p class="kicker">Nosso produto</p>
-        <h2 id="produto-t">Cidade Online</h2>
-        <p class="product__lead">Gestão inteligente de limpeza urbana.</p>
-        <a class="btn" href="mailto:contato.venxia@gmail.com?subject=Quero%20conhecer%20o%20Cidade%20Online">Conhecer plataforma <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <section class="light show" id="sistema" aria-labelledby="sistema-t">
+      <div class="wrap product">
+        <div class="product__copy">
+          <h2 id="sistema-t">Sua operação em uma só tela</h2>
+          <p class="product__lead">Pedidos, equipes e indicadores reunidos em um sistema feito para a sua rotina, no computador e no celular.</p>
+          <a class="btn" href="#contato">Falar sobre um sistema <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <figure>
+          <svg class="product__art" viewBox="15 12 1520 760" role="img" aria-label="Exemplo de sistema de gestão no notebook, com indicadores, gráfico e pedidos, e no celular, com o andamento de um pedido">
+            <defs>
+              <linearGradient id="g-side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12162e"/><stop offset="1" stop-color="#0c0f22"/></linearGradient>
+              <linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7a63ff" stop-opacity=".5"/><stop offset="1" stop-color="#7a63ff" stop-opacity="0"/></linearGradient>
+              <radialGradient id="g-shadow"><stop stop-color="#1b1d45" stop-opacity=".45"/><stop offset="1" stop-color="#1b1d45" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="700" cy="745" rx="690" ry="26" fill="url(#g-shadow)"/>
+            <path d="M240 32 1196 21Q1236 21 1234 62L1205 702H168L202 70Q205 33 240 32Z" fill="#030308" stroke="#9a9baa" stroke-width="5"/>
+            <path d="M242 67 1194 57Q1203 57 1203 66L1180 656H196L230 78Q231 67 242 67Z" fill="url(#g-side)"/>
+            <g class="ui">
+              <rect x="258" y="93" width="38" height="38" rx="9" fill="url(#g-violet)"/><path d="M269 121v-8M277 121v-17M285 121v-12" class="ic" stroke="#fff" stroke-width="4"/>
+              <text x="312" y="121" font-size="24" font-weight="600">Gestão</text>
+              <rect x="514" y="92" width="338" height="37" rx="7" fill="#1e2340"/><text x="532" y="117" font-size="16" class="soft">Buscar pedido ou cliente</text>
+              <circle cx="1152" cy="110" r="17" fill="#4630a8"/><circle cx="1152" cy="105" r="5" fill="#fff"/><path d="M1142 119c0-11 20-11 20 0Z" fill="#fff"/>
+              <path d="M256 185 470 183Q483 183 482 196L480 230Q479 242 467 242L254 243Q241 243 242 230L244 197Q245 185 256 185Z" fill="#4630a8"/>
+              <g font-size="19.500"><text x="297" y="220">Visão geral</text><text x="293" y="282">Pedidos</text><text x="289" y="342">Clientes</text><text x="286" y="404">Equipe</text><text x="282" y="466">Financeiro</text><text x="278" y="534">Configurações</text></g>
+              <g class="ic" stroke="#e8e9f6" stroke-width="2.300">
+                <path d="M262 205h7v7h-7ZM274 205h7v7h-7ZM262 217h7v7h-7ZM274 217h7v7h-7Z"/>
+                <path d="M259 267h16v18h-16ZM263 273h8M263 279h8"/>
+                <circle cx="263" cy="329" r="4.500"/><path d="M255 345c0-11 16-11 16 0"/>
+                <circle cx="257" cy="391" r="4.500"/><path d="M249 407c0-11 16-11 16 0M266 387a4.500 4.500 0 0 1 0 9M269 399c3 1 4 4 4 8"/>
+                <path d="M246 469v-7M254 469v-17M262 469v-12"/>
+                <circle cx="252" cy="527" r="4"/><circle cx="252" cy="527" r="8.500" stroke-width="4" stroke-dasharray="3.340"/>
+              </g>
+              <rect x="510" y="157" width="208" height="98" rx="12" fill="#191e3b"/><text x="528" y="188" font-size="17" class="soft">Pedidos do mês</text><text x="528" y="230" font-size="32" font-weight="700">1.284</text><text x="700" y="229" font-size="15" text-anchor="end" class="green">+8%</text><rect x="730" y="157" width="208" height="98" rx="12" fill="#191e3b"/><text x="748" y="188" font-size="17" class="soft">No prazo</text><text x="748" y="230" font-size="32" font-weight="700">96%</text><text x="920" y="229" font-size="15" text-anchor="end" class="green">+3%</text><rect x="950" y="157" width="208" height="98" rx="12" fill="#191e3b"/><text x="968" y="188" font-size="17" class="soft">Em andamento</text><text x="968" y="230" font-size="32" font-weight="700">47</text><text x="1140" y="229" font-size="15" text-anchor="end" class="green">hoje</text>
+              <rect x="506" y="270" width="652" height="206" rx="12" fill="#191e3b"/><text x="526" y="302" font-size="18" font-weight="600">Entregas por semana</text>
+              <path d="M526 340h612M526 380h612M526 420h612M526 456h612" stroke="#2a3056" stroke-width="1.500"/>
+              <path d="M526 432C570 424 590 396 628 400S694 430 730 404 796 372 832 382 898 398 934 362 1000 346 1036 352 1110 330 1138 318V456H526Z" fill="url(#g-area)"/>
+              <path d="M526 432C570 424 590 396 628 400S694 430 730 404 796 372 832 382 898 398 934 362 1000 346 1036 352 1110 330 1138 318" class="ic" stroke="#9a86ff" stroke-width="4"/><circle cx="1138" cy="318" r="7" fill="#fff" stroke="#7a63ff" stroke-width="4"/>
+              <rect x="502" y="490" width="652" height="152" rx="12" fill="#191e3b"/>
+              <path d="M520 538h616M520 588h616" stroke="#2a3056" stroke-width="1.500"/>
+              <g transform="translate(-6 0)"><circle cx="531" cy="515" r="6" fill="#4fd98c"/><text x="552" y="521" font-size="17">Pedido 1042</text><text x="800" y="521" font-size="17" class="soft">Separação concluída</text><text x="1150" y="521" font-size="17" text-anchor="end">Pronto</text><circle cx="531" cy="565" r="6" fill="#8a72ff"/><text x="552" y="571" font-size="17">Pedido 1041</text><text x="800" y="571" font-size="17" class="soft">Saiu para entrega</text><text x="1150" y="571" font-size="17" text-anchor="end">Em rota</text><circle cx="531" cy="615" r="6" fill="#f3b14b"/><text x="552" y="621" font-size="17">Pedido 1040</text><text x="800" y="621" font-size="17" class="soft">Aguardando aprovação</text><text x="1150" y="621" font-size="17" text-anchor="end">Pendente</text></g>
+            </g>
+            <path d="M22 706H1210V730Q1210 740 1196 740H110Q30 738 22 718Z" fill="url(#g-metal)"/>
+            <path d="M511 706H720Q718 717 704 717H527Q513 717 511 706Z" fill="#4a4b58"/>
+            <rect x="1190" y="163" width="334" height="599" rx="52" fill="#050509" stroke="#a9aab8" stroke-width="5"/>
+            <rect x="1204" y="177" width="306" height="571" rx="40" fill="#f4f5fa"/>
+            <path d="M1305 177H1408V185Q1408 201 1392 201H1321Q1305 201 1305 185Z" fill="#050509"/>
+            <g class="ui dark">
+              <text x="1233" y="205" font-size="15" font-weight="600">10:41</text><rect x="1464" y="194" width="22" height="11" rx="3" fill="#15172a"/>
+              <text x="1230" y="262" font-size="18" class="gray">Pedido 1041</text><text x="1230" y="294" font-size="28" font-weight="700">Em rota</text>
+              <rect x="1220" y="318" width="274" height="246" rx="18" fill="#fff"/>
+              <path d="M1250 356V526" stroke="#d9dbea" stroke-width="4"/><path d="M1250 356V470" stroke="#5b46f0" stroke-width="4"/>
+              <g fill="#5b46f0"><circle cx="1250" cy="356" r="10"/><circle cx="1250" cy="413" r="10"/><circle cx="1250" cy="470" r="13"/></g><circle cx="1250" cy="470" r="5" fill="#fff"/><circle cx="1250" cy="526" r="9" fill="#fff" stroke="#c3c6da" stroke-width="4"/>
+              <g font-size="19"><text x="1278" y="363">Pedido recebido</text><text x="1278" y="420">Separado</text><text x="1278" y="477" font-weight="700">Saiu para entrega</text><text x="1278" y="533" class="gray">Entregue</text></g>
+              <rect x="1220" y="582" width="274" height="58" rx="15" fill="#5b46f0"/><text x="1357" y="618" font-size="20" font-weight="600" text-anchor="middle" class="white">Ver detalhes</text>
+              <path d="M1204 662h306" stroke="#dfe1ec" stroke-width="2"/>
+              <path d="M1244 692 1258 680 1272 692V709H1244Z" fill="#5b46f0"/><path d="M1346 682h22v25h-22ZM1351 690h12M1351 697h12M1456 709c0-15 24-15 24 0Z" class="ic" stroke="#6a6e88" stroke-width="2.500"/><circle cx="1468" cy="687" r="6" class="ic" stroke="#6a6e88" stroke-width="2.500"/>
+            </g>
+          </svg>
+          <figcaption>Exemplo ilustrativo, com dados fictícios.</figcaption>
+        </figure>
       </div>
-
-      <svg class="product__art" viewBox="15 12 1520 760" role="img" aria-label="Cidade Online no notebook, com a rota de coleta no mapa, e no celular, com o aviso de coleta de lixo">
-        <defs>
-          <linearGradient id="g-side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12162e"/><stop offset="1" stop-color="#0c0f22"/></linearGradient>
-          <linearGradient id="g-on" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4630a8"/><stop offset="1" stop-color="#37268a"/></linearGradient>
-          <clipPath id="map"><path d="M526 155 1180 152Q1193 152 1192 165L1173 642Q1172 655 1160 655L492 653Q478 653 479 640L511 168Q512 155 526 155Z"/></clipPath>
-          <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="8"/></filter>
-        </defs>
-        <ellipse cx="640" cy="750" rx="620" ry="14" fill="#000" opacity=".6"/>
-        <path d="M240 32 1196 21Q1236 21 1234 62L1205 702H168L202 70Q205 33 240 32Z" fill="#030308" stroke="#9a9baa" stroke-width="5"/>
-        <path d="M242 67 1194 57Q1203 57 1203 66L1180 656H196L230 78Q231 67 242 67Z" fill="url(#g-side)"/>
-        <use href="#city" class="ic" x="258" y="93" width="38" height="38"/>
-        <g class="ui">
-          <text x="312" y="122" font-size="25" font-weight="600">Cidade Online</text>
-          <rect x="514" y="92" width="338" height="37" rx="7" fill="#1e2340"/>
-          <g fill="none" stroke="#b4b8d0" stroke-width="2.500"><rect x="1110" y="99" width="17" height="17" rx="4"/><circle cx="1161" cy="108" r="10"/><path d="M1161 103v7"/></g>
-          <path d="M256 185 470 183Q483 183 482 196L480 230Q479 242 467 242L254 243Q241 243 242 230L244 197Q245 185 256 185Z" fill="url(#g-on)"/>
-          <g font-size="19.500">
-            <text x="297" y="220">Mapa de coleta</text><text x="294" y="282">Rotas</text><text x="291" y="342">Equipes</text>
-            <text x="287" y="404">Ocorrências</text><text x="282" y="466">Planos de coleta</text><text x="278" y="534">Configurações</text>
-          </g>
-          <g class="ic" stroke="#e8e9f6" stroke-width="2.300">
-            <path d="M271 225c-6-8-9-11-9-15a9 9 0 0 1 18 0c0 4-3 7-9 15Z"/><circle cx="271" cy="210" r="3"/>
-            <circle cx="260" cy="283" r="3.500"/><circle cx="273" cy="268" r="3.500"/><path d="M264 283h7a4 4 0 0 0 0-8h-9a4 4 0 0 1 0-7h7"/>
-            <circle cx="260" cy="329" r="4.500"/><path d="M252 345c0-11 16-11 16 0M268 325a4.500 4.500 0 0 1 0 9M271 337c3 1 4 4 4 8"/>
-            <path d="M259 387 269 406H249ZM259 394v5M259 402v.500"/>
-            <rect x="245" y="450" width="19" height="19" rx="3"/><path d="M245 456h19M250 447v5M259 447v5"/>
-            <circle cx="250" cy="527" r="4"/><circle cx="250" cy="527" r="8.500" stroke-width="4" stroke-dasharray="3.340"/>
-          </g>
-        </g>
-        <image href="img/mapa.webp" x="473" y="149" width="725" height="511" preserveAspectRatio="none" clip-path="url(#map)"/>
-        <path id="rota" d="M596 573H712L738 474C775 474 766 446 790 428H949L985 322 1068 320 1082 257 1124 256" class="ic" stroke-linejoin="round"/>
-        <use href="#rota" stroke="#27ff6a" stroke-width="18" opacity=".5" filter="url(#glow)"/>
-        <use href="#rota" stroke="#58f07f" stroke-width="9"/>
-        <use href="#rota" class="pulse" stroke="#eafff0" stroke-width="4"/>
-        <g fill="#eafff0" stroke="#58f07f" stroke-width="5"><circle cx="596" cy="573" r="8"/><circle cx="712" cy="573" r="8"/><circle cx="738" cy="474" r="8"/><circle cx="949" cy="428" r="8"/><circle cx="985" cy="322" r="7"/><circle cx="1068" cy="320" r="8"/><circle cx="1082" cy="257" r="7"/><circle cx="1124" cy="256" r="8"/></g>
-        <rect x="769" y="379" width="88" height="69" rx="9" fill="#06391f" stroke="#58f07f" stroke-width="4"/>
-        <use href="#truck" x="785" y="395" width="56" height="38" color="#7dffa0"/>
-        <path d="M22 706H1210V730Q1210 740 1196 740H110Q30 738 22 718Z" fill="url(#g-metal)"/>
-        <path d="M511 706H720Q718 717 704 717H527Q513 717 511 706Z" fill="#4a4b58"/>
-
-        <rect x="1190" y="163" width="334" height="599" rx="52" fill="#050509" stroke="#a9aab8" stroke-width="5"/>
-        <rect x="1204" y="177" width="306" height="571" rx="40" fill="#0f1329"/>
-        <path d="M1305 177H1408V185Q1408 201 1392 201H1321Q1305 201 1305 185Z" fill="#050509"/>
-        <g class="ui">
-          <text x="1233" y="205" font-size="15" font-weight="600">10:41</text>
-          <path d="M1436 204v-3M1441 204v-6M1446 204v-9M1455 197q6-5 12 0M1458 201q3-3 6 0" class="ic" stroke="#fff" stroke-width="2.500"/><rect x="1472" y="194" width="18" height="10" rx="3" fill="#fff"/>
-          <use href="#city" class="ic" x="1287" y="244" width="28" height="28"/>
-          <text x="1324" y="265" font-size="19" font-weight="600">Cidade Online</text>
-          <rect x="1217" y="302" width="279" height="306" rx="17" fill="#f1f2f8"/>
-          <use href="#truck" x="1257" y="336" width="46" height="32" color="#129a4b"/>
-          <g class="dark"><text x="1251" y="413" font-size="26" font-weight="700">Coleta de lixo</text>
-            <text font-size="19"><tspan x="1251" y="450">A coleta na sua região</tspan><tspan x="1251" y="479">será realizada hoje.</tspan></text>
-            <text x="1304" y="545" font-size="19" font-weight="600">Hoje</text><text x="1304" y="574" font-size="19">A partir das 18h</text></g>
-          <path d="M1250 505h218" stroke="#d4d6e2" stroke-width="2"/>
-          <g class="ic" stroke="#129a4b" stroke-width="3"><rect x="1259" y="538" width="25" height="24" rx="3"/><path d="M1259 546h25M1266 533v7M1277 533v7"/></g>
-          <path d="M1204 654h306" stroke="#252a48" stroke-width="2"/>
-          <path d="M1246 684 1260 672 1274 684V698Q1274 701 1271 701H1249Q1246 701 1246 698Z" fill="#8a72ff"/>
-          <g class="ic" stroke="#e8e9f6" stroke-width="2.500"><path d="M1348 695c3-3 3-7 3-11a7.500 7.500 0 0 1 15 0c0 4 0 8 3 11ZM1355 700h7M1445 680h2M1452 680h15M1445 688h2M1452 688h15M1445 696h2M1452 696h15"/></g>
-          <g font-size="14" text-anchor="middle"><text x="1260" y="721" class="violet">Início</text><text x="1358" y="721">Avisos</text><text x="1456" y="721">Mais</text></g>
-        </g>
-      </svg>
     </section>
 
     <section class="wrap services" id="solucoes" aria-labelledby="solucoes-t">
@@ -219,8 +213,27 @@
       </div>
     </section>
 
-    <section class="wrap process" id="sobre" aria-labelledby="sobre-t">
-      <h2 id="sobre-t">Transparência em cada etapa.</h2>
+    <section class="light company" id="empresa" aria-labelledby="empresa-t">
+      <div class="wrap">
+        <div class="company__top">
+          <div>
+            <h2 id="empresa-t">Uma equipe de software do começo ao fim</h2>
+            <p>Design, programação e operação trabalham no mesmo projeto. Quem desenvolve participa das conversas com você e entende a rotina que o sistema vai atender.</p>
+          </div>
+          <dl>
+            <div><dt>Produto e design</dt><dd>Estudamos o processo, desenhamos as telas e validamos o protótipo antes de programar.</dd></div>
+            <div><dt>Desenvolvimento web e mobile</dt><dd>Sistemas, sites e aplicativos para navegador, Android e iOS.</dd></div>
+            <div><dt>Integrações e dados</dt><dd>APIs, automações, painéis e relatórios ligados às ferramentas que você já usa.</dd></div>
+            <div><dt>Qualidade e segurança</dt><dd>Testes automatizados, permissões por perfil e validação dos dados no servidor.</dd></div>
+            <div><dt>Suporte e evolução</dt><dd>Correções, melhorias e novas funções depois do lançamento.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="light process" id="processo" aria-labelledby="processo-t">
+      <div class="wrap">
+      <h2 id="processo-t">Transparência em cada etapa.</h2>
       <p class="process__lead">Um processo claro, colaborativo e focado em resultado, do entendimento do desafio à evolução contínua da solução.</p>
       <ol class="steps">
         <li><span class="icon"><svg aria-hidden="true"><use href="#search"/></svg></span><i></i><div><h3>Imersão</h3><p>Entendemos o seu contexto, desafios e objetivos.</p></div></li>
@@ -228,6 +241,18 @@
         <li><span class="icon"><svg aria-hidden="true"><use href="#code"/></svg></span><i></i><div><h3>Desenvolvimento</h3><p>Construímos a solução com qualidade, segurança e foco na operação real.</p></div></li>
         <li><span class="icon"><svg aria-hidden="true"><use href="#rocket"/></svg></span><i></i><div><h3>Evolução</h3><p>Acompanhamos o uso, evoluímos a solução e entregamos novos valores conforme a sua necessidade.</p></div></li>
       </ol>
+      </div>
+    </section>
+
+    <section class="wrap faq" id="duvidas" aria-labelledby="faq-t">
+      <h2 id="faq-t">Perguntas frequentes</h2>
+      <div>
+        <details><summary>Como começa um projeto?</summary><p>Com uma conversa sobre a sua operação: o que trava, quem usa e o que precisa mudar. A partir dela, definimos juntos o escopo e o primeiro passo.</p></details>
+        <details><summary>Como o valor é definido?</summary><p>Pelo escopo. Depois de entender a necessidade, apresentamos o que será feito, em quais etapas e quanto custa, antes de começar o desenvolvimento.</p></details>
+        <details><summary>Consigo acompanhar o andamento?</summary><p>Sim. Trabalhamos em ciclos curtos, com entregas que você testa. Cronograma e prioridades ficam visíveis durante todo o projeto.</p></details>
+        <details><summary>De quem são o código e os dados?</summary><p>Nos sistemas sob medida, o código e os dados são seus.</p></details>
+        <details><summary>E depois do lançamento?</summary><p>Seguimos com suporte, correções e evolução da solução, conforme o uso e as novas necessidades da sua equipe.</p></details>
+      </div>
     </section>
 
     <section class="cta" id="contato" aria-labelledby="contato-t">
@@ -240,16 +265,23 @@
       </svg>
       <div class="wrap">
         <h2 id="contato-t">Vamos transformar sua operação?</h2>
-        <p>Conte com a VENXIA para criar, evoluir e operar soluções digitais que geram eficiência, controle e melhores serviços.</p>
+        <p>Conte o que sua equipe precisa resolver. Nós ajudamos a definir o caminho, do primeiro protótipo ao sistema em uso.</p>
         <a class="btn" href="mailto:contato.venxia@gmail.com?subject=Projeto%20com%20a%20Venxia">Começar um projeto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
   </main>
 
   <footer class="wrap footer">
-    <a class="logo" href="#inicio" aria-label="Venxia — voltar ao início">VEN<b>X</b>IA</a>
-    <nav aria-label="Rodapé"><a href="#cidade-online">Produtos</a><a href="#solucoes">Soluções</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
-    <a class="footer__mail" href="mailto:contato.venxia@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>contato.venxia@gmail.com</a>
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="logo" href="#inicio" aria-label="Venxia — voltar ao início">VEN<b>X</b>IA</a>
+        <p>Sistemas, aplicativos e integrações para empresas e cidades.</p>
+      </div>
+      <nav aria-label="Soluções"><h2>Soluções</h2><a href="#sistemas">Sistemas sob medida</a><a href="#aplicativos">Aplicativos</a><a href="#sites">Sites e landing pages</a><a href="#automacao">Automação e integrações</a><a href="#dashboards">Dashboards</a></nav>
+      <nav aria-label="Empresa"><h2>Empresa</h2><a href="#empresa">Quem somos</a><a href="#processo">Como trabalhamos</a><a href="#duvidas">Perguntas frequentes</a></nav>
+      <div><h2>Contato</h2><a class="footer__mail" href="mailto:contato.venxia@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>contato.venxia@gmail.com</a></div>
+    </div>
+    <p class="footer__legal">© 2026 Venxia. Todos os direitos reservados.</p>
   </footer>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Venxia
 
-Site institucional da Venxia, empresa que desenvolve aplicativos, sites e sistemas sob medida para simplificar rotinas de trabalho. A página apresenta o Cidade Online, produto de gestão de limpeza urbana, as soluções sob medida e as etapas de trabalho.
+Site institucional da Venxia, empresa que desenvolve aplicativos, sites e sistemas sob medida para simplificar rotinas de trabalho. A página apresenta as soluções sob medida, a equipe, as etapas de trabalho e as perguntas frequentes.
 
 ## Executar localmente
 
@@ -18,16 +18,16 @@ A fonte Figtree é carregada pelo Google Fonts quando há conexão com a interne
 
 | Arquivo | O que editar |
 | --- | --- |
-| [`index.html`](index.html) | Textos, produto, soluções, etapas do processo, ilustrações em SVG, metadados e endereço de contato. |
+| [`index.html`](index.html) | Textos, soluções, etapas do processo, ilustrações em SVG, metadados e endereço de contato. |
 | [`css/style.css`](css/style.css) | Cores, tipografia, layout responsivo e animações, incluindo os estilos para movimento reduzido. |
-| [`js/main.js`](js/main.js) | Menu móvel e submenus da navegação. |
-| [`img/`](img/) | Imagens da cidade (topo) e do mapa (tela do Cidade Online). |
-| [`venixafoto.jpeg`](venixafoto.jpeg) | Imagem da marca usada nos metadados de compartilhamento. |
+| [`js/main.js`](js/main.js) | Menu móvel e submenu da navegação. |
+| [`img/`](img/) | `compartilhar-venxia.jpg`, imagem que aparece ao compartilhar o link. Se o domínio mudar, atualize os endereços completos no `<head>`. |
+| [`venixafoto.jpeg`](venixafoto.jpeg) | Banner antigo da marca, sem uso nas páginas. |
 | [`favicon.svg`](favicon.svg), [`favicon.ico`](favicon.ico), [`apple-touch-icon.png`](apple-touch-icon.png) | Ícone do site: abas do navegador e tela inicial do iPhone/iPad. Ao mudar o SVG, gere novamente os outros dois. |
 
 ## Publicação
 
-Publique os arquivos do site em uma hospedagem estática. Mantenha `index.html`, `venixafoto.jpeg` e os arquivos de ícone na raiz da publicação e preserve as pastas `css/`, `js/` e `img/` para que os caminhos relativos funcionem.
+Publique os arquivos do site em uma hospedagem estática. Mantenha `index.html` e os arquivos de ícone na raiz da publicação e preserve as pastas `css/`, `js/` e `img/` para que os caminhos relativos funcionem.
 
 ## Contato
 
