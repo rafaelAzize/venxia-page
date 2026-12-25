@@ -22,10 +22,11 @@ As fontes Lexend Exa, Sora e Inter são carregadas pelo Google Fonts quando há 
 | [`css/style.css`](css/style.css) | Cores, tipografia, layout responsivo e animações, incluindo os estilos para movimento reduzido. |
 | [`js/main.js`](js/main.js) | Menu móvel, seção ativa na navegação, barra de progresso da leitura e efeitos de rolagem. |
 | [`venixafoto.jpeg`](venixafoto.jpeg) | Imagem da marca usada na página e nos metadados de compartilhamento. |
+| [`favicon.svg`](favicon.svg), [`favicon.ico`](favicon.ico), [`apple-touch-icon.png`](apple-touch-icon.png) | Ícone do site: abas do navegador e tela inicial do iPhone/iPad. Ao mudar o SVG, gere novamente os outros dois. |
 
 ## Publicação
 
-Publique os arquivos do site em uma hospedagem estática. Mantenha `index.html` e `venixafoto.jpeg` na raiz da publicação e preserve as pastas `css/` e `js/` para que os caminhos relativos funcionem.
+Publique os arquivos do site em uma hospedagem estática. Mantenha `index.html`, `venixafoto.jpeg` e os arquivos de ícone na raiz da publicação e preserve as pastas `css/` e `js/` para que os caminhos relativos funcionem.
 
 ## Contato
 
